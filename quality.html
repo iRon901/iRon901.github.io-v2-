@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quality Control — Charng Yuh (GAU) Co., Ltd.</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.qc-hero { width:100%; height:420px; object-fit:cover; display:block; margin:48px 0 2px; filter:grayscale(15%); }
+.qc-caption { padding:16px 22px; border-left:2px solid var(--accent); background:var(--paper-warm); font-size:13px; color:var(--ink-light); margin-bottom:64px; }
+.eq-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); margin:36px 0; }
+.eq-card { background:var(--paper); padding:28px 26px; }
+.eq-icon { font-size:26px; margin-bottom:14px; }
+.eq-name { font-size:15px; font-weight:600; color:var(--ink); margin-bottom:8px; }
+.eq-desc { font-size:13px; font-weight:300; color:var(--ink-light); line-height:1.7; }
+.cert-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:32px; }
+.cert-card { border:1px solid var(--border); padding:16px; text-align:center; cursor:zoom-in; transition:border-color 0.2s, transform 0.2s; background:var(--paper); }
+.cert-card:hover { border-color:var(--accent); transform:translateY(-3px); }
+.cert-card img { width:100%; height:200px; object-fit:contain; display:block; margin-bottom:12px; }
+.cert-label { font-size:11px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; color:var(--accent); }
+.promise-box { border:1px solid var(--border); padding:44px; margin-top:60px; display:flex; align-items:center; gap:44px; flex-wrap:wrap; border-left:4px solid var(--accent); }
+.promise-text h3 { font-family:'DM Serif Display',serif; font-size:28px; color:var(--ink); margin-bottom:10px; font-weight:400; }
+.promise-text p { font-size:15px; font-weight:300; color:var(--ink-light); line-height:1.75; }
+/* Lightbox */
+.lightbox { display:none; position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,0.85); align-items:center; justify-content:center; padding:20px; backdrop-filter:blur(8px); }
+.lightbox.open { display:flex; }
+.lightbox-inner { position:relative; max-width:560px; width:100%; }
+.lightbox-img { width:100%; max-height:82vh; object-fit:contain; display:block; box-shadow:0 20px 60px rgba(0,0,0,0.5); }
+.lightbox-label { text-align:center; margin-top:16px; font-size:12px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.6); }
+.lightbox-close { position:absolute; top:-42px; right:0; background:none; border:none; cursor:pointer; color:white; font-size:26px; opacity:0.7; }
+.lightbox-close:hover { opacity:1; }
+.lb-nav { position:absolute; top:50%; transform:translateY(-50%); background:rgba(255,255,255,0.1); border:none; cursor:pointer; color:white; font-size:22px; padding:12px 14px; transition:background 0.15s; }
+.lb-nav:hover { background:rgba(200,168,75,0.5); }
+.lb-prev { left:-52px; } .lb-next { right:-52px; }
+@media(max-width:768px){ .eq-grid{grid-template-columns:1fr} .cert-grid{grid-template-columns:1fr 1fr} .lb-prev,.lb-next{display:none} }
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="index.html"><span>Charng</span> Yuh</a>
+  <ul class="nav-links">
+    <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+    <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
+    <li><a href="products.html" data-i18n="nav_products">Products</a></li>
+    <li><a href="quality.html" class="active" data-i18n="nav_quality">Quality</a></li>
+    <li><a href="special-service.html" data-i18n="nav_service">Special Service</a></li>
+    <li><a href="contact.html" class="nav-cta" data-i18n="nav_contact">Contact Us</a></li>
+  </ul>
+  <div class="lang-switcher" id="langSwitcher">
+    <button class="lang-btn" onclick="toggleLang()"><span class="lang-flag" id="currentFlag">🇺🇸</span><span class="lang-label" id="currentLang">EN</span><span class="lang-arrow">▼</span></button>
+    <div class="lang-dropdown">
+      <div class="lang-option" onclick="setLang('en')">🇺🇸 &nbsp;English</div><div class="lang-option" onclick="setLang('zh')">🇹🇼 &nbsp;繁體中文</div><div class="lang-option" onclick="setLang('ja')">🇯🇵 &nbsp;日本語</div><div class="lang-option" onclick="setLang('es')">🇪🇸 &nbsp;Español</div><div class="lang-option" onclick="setLang('ar')">🇸🇦 &nbsp;العربية</div><div class="lang-option" onclick="setLang('de')">🇩🇪 &nbsp;Deutsch</div><div class="lang-option" onclick="setLang('ko')">🇰🇷 &nbsp;한국어</div><div class="lang-option" onclick="setLang('pt')">🇧🇷 &nbsp;Português</div><div class="lang-option" onclick="setLang('zhs')">🇨🇳 &nbsp;简体中文</div>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="page-label" data-i18n="qual_page_label">Our Standards</div>
+  <h1 class="page-title" data-i18n="qual_page_title">Quality Control</h1>
+  <p class="page-desc" data-i18n="qual_page_desc">Quality and reliability is our top priority. Every production lot is pre-approved by Charng Yuh QC department prior to shipment.</p>
+  <div class="page-header-line"></div>
+</div>
+
+<div class="content-wrap">
+  <img class="qc-hero" src="https://static.wixstatic.com/media/d42b40_2ba7d0af8e694dbabce6f7d56cb2b787~mv2_d_2700_1802_s_2.jpg" alt="QC Lab" onerror="this.style.display='none'">
+  <div class="qc-caption" data-i18n="qual_caption">Quality Control Laboratory — Kaohsiung, Taiwan · Every batch tested before shipment</div>
+
+  <div class="section-label" data-i18n="qual_eq_label">Testing Equipment</div>
+  <h2 class="section-title" data-i18n="qual_eq_title">In-House QC Lab</h2>
+  <p class="section-desc" data-i18n="qual_eq_desc">We invest in industry-standard testing equipment to ensure zero compromise on quality.</p>
+
+  <div class="eq-grid">
+    <div class="eq-card"><div class="eq-icon">🔧</div><div class="eq-name" data-i18n="eq1_name">Torque Tester</div><div class="eq-desc" data-i18n="eq1_desc">Tests torsional strength and drive recess integrity under real installation conditions.</div></div>
+    <div class="eq-card"><div class="eq-icon">🧪</div><div class="eq-name" data-i18n="eq2_name">Salt Spray Tester</div><div class="eq-desc" data-i18n="eq2_desc">ASTM B117 standard testing to validate plating and coatings for corrosion resistance.</div></div>
+    <div class="eq-card"><div class="eq-icon">💎</div><div class="eq-name" data-i18n="eq3_name">Hardness Tester</div><div class="eq-desc" data-i18n="eq3_desc">Rockwell hardness testing verifies correct heat treatment and material grade every lot.</div></div>
+    <div class="eq-card"><div class="eq-icon">📐</div><div class="eq-name" data-i18n="eq4_name">3D CAD Software</div><div class="eq-desc" data-i18n="eq4_desc">Geometric verification for custom sample review and precision tolerance confirmation.</div></div>
+    <div class="eq-card"><div class="eq-icon">⚡</div><div class="eq-name" data-i18n="eq5_name">Hydrogen Embrittlement Tester</div><div class="eq-desc" data-i18n="eq5_desc">Detects delayed defects in hardened screws for critical structural applications.</div></div>
+    <div class="eq-card"><div class="eq-icon">🔩</div><div class="eq-name" data-i18n="eq6_name">SDS Drilling Tester</div><div class="eq-desc" data-i18n="eq6_desc">Validates self-drilling screw capability on standard steel substrates.</div></div>
+  </div>
+
+  <div style="margin-top:64px;">
+    <div class="section-label" data-i18n="cert_label">Certifications</div>
+    <h2 class="section-title" data-i18n="cert_title">ISO 9001 & OHSAS 18001</h2>
+    <p class="section-desc" data-i18n="cert_desc">Dual certified and audited annually. Our quality management and safety systems meet the highest international standards.</p>
+    <div class="cert-grid">
+      <div class="cert-card" onclick="openLightbox(this)"><img src="https://static.wixstatic.com/media/d42b40_c38998d9472e4b6e9d83e16f1b633438~mv2.jpg/v1/fill/w_260,h_400,al_c,q_85,enc_avif,quality_auto/d42b40_c38998d9472e4b6e9d83e16f1b633438~mv2.jpg" alt="ISO 9001"><div class="cert-label">ISO 9001</div></div>
+      <div class="cert-card" onclick="openLightbox(this)"><img src="https://static.wixstatic.com/media/d42b40_f70d204a12c943c3b9cdb5478726282e~mv2.jpg/v1/fill/w_260,h_400,al_c,q_85,enc_avif,quality_auto/d42b40_f70d204a12c943c3b9cdb5478726282e~mv2.jpg" alt="ISO 9001"><div class="cert-label">ISO 9001</div></div>
+      <div class="cert-card" onclick="openLightbox(this)"><img src="https://static.wixstatic.com/media/d42b40_86af3ade5c4649aa84985d0402267ac9~mv2.jpg/v1/fill/w_260,h_400,al_c,q_85,enc_avif,quality_auto/d42b40_86af3ade5c4649aa84985d0402267ac9~mv2.jpg" alt="OHSAS 18001"><div class="cert-label">OHSAS 18001</div></div>
+      <div class="cert-card" onclick="openLightbox(this)"><img src="https://static.wixstatic.com/media/d42b40_da3716711a8f473da3f9996efc00b83e~mv2.jpg/v1/fill/w_260,h_400,al_c,q_85,enc_avif,quality_auto/d42b40_da3716711a8f473da3f9996efc00b83e~mv2.jpg" alt="OHSAS 18001"><div class="cert-label">OHSAS 18001</div></div>
+    </div>
+  </div>
+
+  <div class="promise-box">
+    <div style="font-size:40px;">🏆</div>
+    <div class="promise-text">
+      <h3 data-i18n="promise_title">Our Quality Promise</h3>
+      <p data-i18n="promise_text">Every screw that leaves our factory has been tested and approved by our QC team. If any product does not meet your specifications, we will replace it.</p>
+    </div>
+    <a href="contact.html" class="btn-primary" data-i18n="promise_btn">Request Free Sample →</a>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox" onclick="closeLightboxBg(event)">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <button class="lb-nav lb-prev" onclick="shiftLb(-1)">‹</button>
+    <button class="lb-nav lb-next" onclick="shiftLb(1)">›</button>
+    <img id="lb-img" class="lightbox-img" src="" alt="">
+    <div id="lb-label" class="lightbox-label"></div>
+  </div>
+</div>
+
+<footer>
+  <div><div class="footer-logo"><span>Charng</span> Yuh (GAU) Co., Ltd.</div><div class="footer-info" style="margin-top:10px;">No. 7-1, Lane 2, Gangde Rd., Gangshan Dist., Kaohsiung City 82055, Taiwan<br>Tel: +886-7-628-3325 · charng.yuhind@msa.hinet.net</div></div>
+  <div class="footer-links" style="align-self:flex-end;"><a href="index.html" data-i18n="nav_home">Home</a><a href="about.html" data-i18n="nav_about">About</a><a href="products.html" data-i18n="nav_products">Products</a><a href="quality.html" data-i18n="nav_quality">Quality</a><a href="special-service.html" data-i18n="nav_service">Special Service</a><a href="contact.html" data-i18n="nav_contact">Contact</a></div>
+  <div class="footer-info" style="align-self:flex-end;">© 2025 Charng Yuh (GAU) Co., Ltd.</div>
+</footer>
+<a class="wa-float" href="https://wa.me/996923240025" target="_blank">💬 WhatsApp Us</a>
+<script src="i18n.js"></script><script>applyLang(getLang());</script>
+<script>
+let lbCards=[], lbIdx=0;
+function openLightbox(card){
+  lbCards=Array.from(document.querySelectorAll('.cert-card'));
+  lbIdx=lbCards.indexOf(card); showLb(lbIdx);
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function showLb(i){
+  const c=lbCards[i];
+  const src=c.querySelector('img').src.replace(/w_260,h_400/,'w_800,h_1200');
+  document.getElementById('lb-img').src=src;
+  document.getElementById('lb-label').textContent=c.querySelector('.cert-label').textContent;
+  lbIdx=i;
+}
+function shiftLb(d){ const n=lbIdx+d; if(n>=0&&n<lbCards.length) showLb(n); }
+function closeLightbox(){ document.getElementById('lightbox').classList.remove('open'); document.body.style.overflow=''; }
+function closeLightboxBg(e){ if(e.target===document.getElementById('lightbox')) closeLightbox(); }
+document.addEventListener('keydown',e=>{ if(!document.getElementById('lightbox').classList.contains('open')) return; if(e.key==='Escape') closeLightbox(); if(e.key==='ArrowLeft') shiftLb(-1); if(e.key==='ArrowRight') shiftLb(1); });
+</script>
+</body></html>

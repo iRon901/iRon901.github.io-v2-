@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charng Yuh (GAU) Co., Ltd. — Taiwan Fastener Manufacturer</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── HERO ── */
+.hero {
+  min-height: 100vh; display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0; overflow: hidden;
+}
+.hero-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 120px 64px 80px 56px;
+  background: var(--paper);
+  position: relative;
+}
+.hero-left::after {
+  content: ''; position: absolute; right: 0; top: 10%; bottom: 10%;
+  width: 1px; background: var(--border);
+}
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 36px;
+}
+.hero-eyebrow-line { width: 32px; height: 1px; background: var(--accent); }
+.hero-eyebrow-text {
+  font-size: 11px; font-weight: 500; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--accent);
+}
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(52px, 6vw, 88px);
+  line-height: 1.0; color: var(--ink);
+  font-weight: 400; margin-bottom: 28px;
+}
+.hero h1 em { font-style: italic; color: var(--accent); display: block; }
+.hero-sub {
+  font-size: 17px; font-weight: 300; line-height: 1.75;
+  color: var(--ink-light); max-width: 420px; margin-bottom: 48px;
+}
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero-stats {
+  display: flex; gap: 40px; margin-top: 64px;
+  padding-top: 40px; border-top: 1px solid var(--border);
+}
+.h-stat {}
+.h-stat-val {
+  font-family: 'DM Serif Display', serif;
+  font-size: 36px; color: var(--ink); line-height: 1;
+}
+.h-stat-lbl {
+  font-size: 11px; font-weight: 500; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--ink-faint); margin-top: 4px;
+}
+
+.hero-right {
+  position: relative; overflow: hidden;
+  background: var(--paper-warm);
+}
+.hero-right img {
+  width: 100%; height: 100%; object-fit: cover;
+  display: block; filter: grayscale(20%);
+}
+.hero-right-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(244,242,238,0.3) 0%, transparent 60%);
+}
+.hero-right-badge {
+  position: absolute; bottom: 40px; left: 40px;
+  background: var(--paper); padding: 20px 24px;
+  border-left: 3px solid var(--accent);
+}
+.hero-right-badge-title {
+  font-size: 11px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 4px;
+}
+.hero-right-badge-text {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px; color: var(--ink);
+}
+
+/* ── FEATURED PRODUCTS ── */
+.featured { padding: 100px 56px; border-top: 1px solid var(--border); }
+.featured-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 56px;
+}
+.featured-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--border); }
+.feat-card {
+  background: var(--paper); overflow: hidden;
+  text-decoration: none; display: block;
+  position: relative; transition: transform 0.25s;
+}
+.feat-card:hover { transform: translateY(-4px); z-index: 2; }
+.feat-card:hover .feat-img { filter: grayscale(0%); }
+.feat-img { width: 100%; height: 200px; object-fit: cover; display: block; filter: grayscale(15%); transition: filter 0.3s; }
+.feat-body { padding: 20px 22px 24px; border-top: 1px solid var(--border); }
+.feat-accent { width: 24px; height: 2px; background: var(--accent); margin-bottom: 10px; }
+.feat-name { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+.feat-sub { font-size: 12px; color: var(--ink-light); }
+
+/* ── ABOUT STRIP ── */
+.about-strip {
+  display: grid; grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--border);
+}
+.about-img-side { position: relative; min-height: 560px; overflow: hidden; }
+.about-img-side img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(10%); }
+.about-content-side {
+  padding: 80px 64px 80px 72px;
+  display: flex; flex-direction: column; justify-content: center;
+  border-left: 1px solid var(--border);
+}
+.about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 40px; }
+.a-stat {
+  padding: 24px 20px; border: 1px solid var(--border);
+  margin: -1px 0 0 -1px;
+}
+.a-stat-val {
+  font-family: 'DM Serif Display', serif;
+  font-size: 34px; color: var(--accent); line-height: 1;
+}
+.a-stat-lbl { font-size: 11px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-light); margin-top: 4px; }
+
+/* Mobile */
+@media(max-width:768px){
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-left { padding: 100px 20px 56px; }
+  .hero-left::after { display: none; }
+  .hero-right { height: 280px; }
+  .hero-stats { gap: 28px; }
+  .featured { padding: 60px 20px; }
+  .featured-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .featured-grid { grid-template-columns: 1fr 1fr; }
+  .about-strip { grid-template-columns: 1fr; }
+  .about-img-side { min-height: 260px; }
+  .about-content-side { padding: 48px 20px; border-left: none; border-top: 1px solid var(--border); }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="index.html"><span>Charng</span> Yuh</a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active" data-i18n="nav_home">Home</a></li>
+    <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
+    <li><a href="products.html" data-i18n="nav_products">Products</a></li>
+    <li><a href="quality.html" data-i18n="nav_quality">Quality</a></li>
+    <li><a href="special-service.html" data-i18n="nav_service">Special Service</a></li>
+    <li><a href="contact.html" class="nav-cta" data-i18n="nav_contact">Contact Us</a></li>
+  </ul>
+  <div class="lang-switcher" id="langSwitcher">
+    <button class="lang-btn" onclick="toggleLang()">
+      <span class="lang-flag" id="currentFlag">🇺🇸</span>
+      <span class="lang-label" id="currentLang">EN</span>
+      <span class="lang-arrow">▼</span>
+    </button>
+    <div class="lang-dropdown">
+      <div class="lang-option" onclick="setLang('en')">🇺🇸 &nbsp;English</div>
+      <div class="lang-option" onclick="setLang('zh')">🇹🇼 &nbsp;繁體中文</div>
+      <div class="lang-option" onclick="setLang('ja')">🇯🇵 &nbsp;日本語</div>
+      <div class="lang-option" onclick="setLang('es')">🇪🇸 &nbsp;Español</div>
+      <div class="lang-option" onclick="setLang('ar')">🇸🇦 &nbsp;العربية</div>
+      <div class="lang-option" onclick="setLang('de')">🇩🇪 &nbsp;Deutsch</div>
+      <div class="lang-option" onclick="setLang('ko')">🇰🇷 &nbsp;한국어</div>
+      <div class="lang-option" onclick="setLang('pt')">🇧🇷 &nbsp;Português</div>
+      <div class="lang-option" onclick="setLang('zhs')">🇨🇳 &nbsp;简体中文</div>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <div class="hero-eyebrow-text" data-i18n="hero_badge">ISO 9001 Certified · Taiwan Since 1995</div>
+    </div>
+    <h1>Precision<br><em data-i18n="cert3">Fasteners</em><br>Built to Last</h1>
+    <p class="hero-sub" data-i18n="hero_sub">Taiwan's trusted screw manufacturer. From self-drilling to concrete anchors — supplying contractors, distributors, and OEMs across 40+ countries.</p>
+    <div class="hero-actions">
+      <a href="contact.html" class="btn-primary" data-i18n="hero_cta1">Request Free Quote</a>
+      <a href="products.html" class="btn-ghost" data-i18n="hero_cta2">View Products</a>
+    </div>
+    <div class="hero-stats">
+      <div class="h-stat"><div class="h-stat-val">30+</div><div class="h-stat-lbl" data-i18n="stat1">Years Experience</div></div>
+      <div class="h-stat"><div class="h-stat-val">40+</div><div class="h-stat-lbl" data-i18n="stat2">Countries Served</div></div>
+      <div class="h-stat"><div class="h-stat-val">ISO</div><div class="h-stat-lbl" data-i18n="stat3">9001 Certified</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://static.wixstatic.com/media/d42b40_647cccfaca50478780a7096637ca5d80~mv2.jpg/v1/fill/w_900,h_1200,al_c,q_85,enc_avif,quality_auto/d42b40_647cccfaca50478780a7096637ca5d80~mv2.jpg" alt="Charng Yuh Factory">
+    <div class="hero-right-overlay"></div>
+    <div class="hero-right-badge">
+      <div class="hero-right-badge-title">Since</div>
+      <div class="hero-right-badge-text">1995</div>
+    </div>
+  </div>
+</section>
+
+<div class="certs-strip">
+  <div class="cert-item"><span>🏆</span><span data-i18n="cert1">ISO 9001 Certified</span></div>
+  <div class="cert-item"><span>🛡️</span><span>OHSAS 18001</span></div>
+  <div class="cert-item"><span>🇹🇼</span><span data-i18n="cert3">Made in Taiwan</span></div>
+  <div class="cert-item"><span>📦</span><span data-i18n="cert4">Custom Packaging</span></div>
+  <div class="cert-item"><span>⚡</span><span data-i18n="cert5">24-Hour Response</span></div>
+</div>
+
+<section class="featured">
+  <div class="featured-header">
+    <div>
+      <div class="section-label" data-i18n="prod_label">Our Products</div>
+      <h2 class="section-title" data-i18n="prod_title">Fastener Solutions</h2>
+    </div>
+    <a href="products.html" class="btn-ghost" data-i18n="prod_all">View All Products →</a>
+  </div>
+  <div class="featured-grid">
+    <a class="feat-card" href="products.html#tapping">
+      <img class="feat-img" src="https://static.wixstatic.com/media/d42b40_c701338b09b64e4abae74872841fee86~mv2.jpg/v1/fill/w_600,h_400,al_c,q_85,enc_avif,quality_auto/d42b40_c701338b09b64e4abae74872841fee86~mv2.jpg" alt="Tapping Screws">
+      <div class="feat-body"><div class="feat-accent"></div><div class="feat-name" data-i18n="p1_name">Tapping Screws</div><div class="feat-sub" data-i18n="p1_sub">Type A, AB, B, C, D, F, U & more</div></div>
+    </a>
+    <a class="feat-card" href="products.html#concrete">
+      <img class="feat-img" src="https://static.wixstatic.com/media/d42b40_f470a219e422413e8780610c71712712~mv2.jpg/v1/fill/w_600,h_400,al_c,q_85,enc_avif,quality_auto/d42b40_f470a219e422413e8780610c71712712~mv2.jpg" alt="Concrete Screws">
+      <div class="feat-body"><div class="feat-accent"></div><div class="feat-name" data-i18n="p2_name">Concrete Screws</div><div class="feat-sub" data-i18n="p2_sub">3/16" · 1/4" · 3/8"</div></div>
+    </a>
+    <a class="feat-card" href="products.html#selfdrilling">
+      <img class="feat-img" src="https://static.wixstatic.com/media/d42b40_7519b784dffb4e3db713f7f402f1d624~mv2.jpg/v1/fill/w_600,h_400,al_c,q_85,enc_avif,quality_auto/d42b40_7519b784dffb4e3db713f7f402f1d624~mv2.jpg" alt="Self Drilling Screws">
+      <div class="feat-body"><div class="feat-accent"></div><div class="feat-name" data-i18n="p3_name">Self-Drilling Screws</div><div class="feat-sub" data-i18n="p3_sub">#6 (M3) ~ #14 (M6.3)</div></div>
+    </a>
+    <a class="feat-card" href="products.html#roofing">
+      <img class="feat-img" src="https://static.wixstatic.com/media/d42b40_4b86c133408b404c9e97753d2d460195~mv2.jpg/v1/fill/w_600,h_400,al_c,q_85,enc_avif,quality_auto/d42b40_4b86c133408b404c9e97753d2d460195~mv2.jpg" alt="Roofing Screws">
+      <div class="feat-body"><div class="feat-accent"></div><div class="feat-name" data-i18n="p4_name">Roofing Screws</div><div class="feat-sub" data-i18n="p4_sub">EPDM Washer · Color Coated</div></div>
+    </a>
+  </div>
+</section>
+
+<section class="about-strip">
+  <div class="about-img-side">
+    <img src="https://static.wixstatic.com/media/d42b40_647cccfaca50478780a7096637ca5d80~mv2.jpg/v1/fill/w_900,h_700,al_c,q_85,enc_avif,quality_auto/d42b40_647cccfaca50478780a7096637ca5d80~mv2.jpg" alt="Factory">
+  </div>
+  <div class="about-content-side">
+    <div class="section-label" data-i18n="about_label">About Us</div>
+    <h2 class="section-title" data-i18n="about_title">Trusted Since 1995</h2>
+    <p class="section-desc" data-i18n="about_desc">Charng Yuh is a manufacturer & exporter of industrial fasteners in Taiwan since 1995. For more than 30 years, we have developed relationships of trust and respect with customers from the global market.</p>
+    <div class="about-stats">
+      <div class="a-stat"><div class="a-stat-val">30+</div><div class="a-stat-lbl" data-i18n="about_stat2">Years in Business</div></div>
+      <div class="a-stat"><div class="a-stat-val">40+</div><div class="a-stat-lbl" data-i18n="about_stat3">Countries Served</div></div>
+      <div class="a-stat"><div class="a-stat-val">8+</div><div class="a-stat-lbl" data-i18n="about_s3">Product Categories</div></div>
+      <div class="a-stat"><div class="a-stat-val">ISO</div><div class="a-stat-lbl">9001 + OHSAS 18001</div></div>
+    </div>
+    <div style="margin-top:36px;"><a href="about.html" class="btn-primary" data-i18n="about_btn">Learn More →</a></div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="footer-logo"><span>Charng</span> Yuh (GAU) Co., Ltd.</div>
+    <div class="footer-info" style="margin-top:10px;">No. 7-1, Lane 2, Gangde Rd., Gangshan Dist., Kaohsiung City 82055, Taiwan<br>Tel: +886-7-628-3325 · Fax: +886-7-628-3607 · charng.yuhind@msa.hinet.net</div>
+  </div>
+  <div class="footer-links" style="align-self:flex-end;">
+    <a href="index.html" data-i18n="nav_home">Home</a>
+    <a href="about.html" data-i18n="nav_about">About</a>
+    <a href="products.html" data-i18n="nav_products">Products</a>
+    <a href="quality.html" data-i18n="nav_quality">Quality</a>
+    <a href="special-service.html" data-i18n="nav_service">Special Service</a>
+    <a href="contact.html" data-i18n="nav_contact">Contact</a>
+  </div>
+  <div class="footer-info" style="align-self:flex-end;">© 2025 Charng Yuh (GAU) Co., Ltd.</div>
+</footer>
+<a class="wa-float" href="https://wa.me/996923240025" target="_blank">💬 WhatsApp Us</a>
+
+<script src="i18n.js"></script>
+<script>applyLang(getLang());</script>
+</body></html>
